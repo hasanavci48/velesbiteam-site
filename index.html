@@ -1585,14 +1585,26 @@
         toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
       }
 
+      const SAYAC_HIT_URL = "https://velesbiteam-sayac.bluejder0007.workers.dev/hit";
+      function pingDownloadCounter() {
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(SAYAC_HIT_URL);
+          } else {
+            fetch(SAYAC_HIT_URL, { method: "POST", keepalive: true, mode: "cors" }).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
       document.querySelectorAll("[data-apk-trigger]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           if (!APK_DOWNLOAD_URL) {
             e.preventDefault();
             showToast("APK indirme bağlantısı yakında buraya eklenecek.");
           } else {
+            pingDownloadCounter();
             btn.setAttribute("href", APK_DOWNLOAD_URL);
-            btn.setAttribute("download", "");
+            btn.setAttribute("download", "velesbiteam.apk");
           }
         });
       });
