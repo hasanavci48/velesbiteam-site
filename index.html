@@ -1280,6 +1280,28 @@
       border-color: rgba(240, 168, 46, 0.42);
       color: var(--gold-soft);
     }
+  
+    /* vbt-land-frame: keep phone landscape compact & centered */
+    @media (orientation: landscape) and (max-height: 540px) {
+      html {
+        background: #08120c;
+      }
+      body {
+        max-width: 480px;
+        margin: 0 auto;
+        border-left: 1px solid rgba(242, 193, 78, 0.18);
+        border-right: 1px solid rgba(242, 193, 78, 0.18);
+        box-shadow: 0 0 54px rgba(0, 0, 0, 0.65);
+        min-height: 100vh;
+      }
+      .site-header {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .anthem-fab {
+        right: max(16px, calc(50% - 224px));
+      }
+    }
   </style>
 </head>
 <body>
