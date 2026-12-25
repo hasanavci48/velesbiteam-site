@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hasanavci48.github.io/velesbiteam-site/sitemap.xml
