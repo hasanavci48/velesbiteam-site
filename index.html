@@ -1817,10 +1817,11 @@
     @media (max-width: 640px) {
       .vt-vol,
       .vt-desk-only { display: none !important; }
-      .vt-controls { padding: 10px 12px 12px; gap: 8px; }
-      .vt-btn, .vt-select { height: 34px; }
-      .vt-btn { min-width: 34px; padding: 0 8px; }
-      .vt-select { width: 52px; }
+      .vt-controls { padding: 10px 10px 12px; gap: 8px; }
+      .vt-bar, .vt-group { gap: 4px; }
+      .vt-btn, .vt-select { height: 34px; font-size: 0.76rem; }
+      .vt-btn { min-width: 32px; padding: 0 7px; }
+      .vt-select { width: 48px; padding: 0 4px; }
       .vt-mascot { width: 48px; right: 8px; bottom: 8px; }
       .vt-stage.is-playing .vt-mascot { width: 34px; }
       .vt-big-play { width: 58px; height: 58px; }
@@ -1978,8 +1979,8 @@
                 <button class="vt-btn" id="vtPlayBtn" type="button" aria-label="Oynat veya duraklat" title="Oynat / Duraklat (Boşluk)">
                   <svg id="vtPlayIco" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                 </button>
-                <button class="vt-btn vt-desk-only" id="vtBackBtn" type="button" aria-label="10 saniye geri" title="10 sn geri (←)">-10s</button>
-                <button class="vt-btn vt-desk-only" id="vtFwdBtn" type="button" aria-label="10 saniye ileri" title="10 sn ileri (→)">+10s</button>
+                <button class="vt-btn" id="vtBackBtn" type="button" aria-label="10 saniye geri" title="10 sn geri (←)">-10s</button>
+                <button class="vt-btn" id="vtFwdBtn" type="button" aria-label="10 saniye ileri" title="10 sn ileri (→)">+10s</button>
                 <button class="vt-btn" id="vtMuteBtn" type="button" aria-label="Sesi aç veya kapat" title="Sessiz (M)">
                   <svg id="vtVolIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 </button>
@@ -2554,14 +2555,23 @@
         let userPaused = false;
         function tryAutoPlay() {
           if (userPaused || !aAudio.paused) return;
+          const vEl = document.getElementById("vtVideo");
+          if (vEl && !vEl.paused) return;
           aAudio.play().then(() => {
             removeUnlockListeners();
           }).catch(() => {});
         }
         function onFirstInteract(e) {
           if (aBtn.contains(e.target)) return;
+          if (e.target && e.target.closest && e.target.closest("#vtPlayerShell")) return;
           tryAutoPlay();
         }
+        window.vtPauseAnthem = function () {
+          userPaused = true;
+          removeUnlockListeners();
+          if (!aAudio.paused) aAudio.pause();
+          syncAnthemUi();
+        };
         function removeUnlockListeners() {
           document.removeEventListener("pointerdown", onFirstInteract, true);
           document.removeEventListener("touchstart", onFirstInteract, true);
@@ -2577,6 +2587,8 @@
         aBtn.addEventListener("click", () => {
           if (aAudio.paused) {
             userPaused = false;
+            const vEl = document.getElementById("vtVideo");
+            if (vEl && !vEl.paused) vEl.pause();
             aAudio.play().then(removeUnlockListeners).catch(() => {});
           } else {
             userPaused = true;
@@ -2916,6 +2928,7 @@
       infoDurEl.textContent = item.duration || '';
 
       if (item.type === 'youtube') {
+        if (autoplay && window.vtPauseAnthem) window.vtPauseAnthem();
         video.pause();
         video.removeAttribute('src');
         video.load();
@@ -3022,7 +3035,10 @@
       seek.style.setProperty('--p', pct + '%');
       curEl.textContent = fmt(video.currentTime);
     });
-    video.addEventListener('play', updatePlayUi);
+    video.addEventListener('play', () => {
+      if (window.vtPauseAnthem) window.vtPauseAnthem();
+      updatePlayUi();
+    });
     video.addEventListener('pause', updatePlayUi);
     video.addEventListener('ended', updatePlayUi);
     video.addEventListener('error', () => {
