@@ -2382,26 +2382,75 @@
 
     .sm-mini-bar {
       position: fixed;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%) translateY(130%);
-      width: min(92vw, 440px);
-      padding: 8px 11px;
-      border-radius: 999px;
-      background: rgba(11, 18, 14, 0.95);
-      border: 1px solid rgba(240, 168, 46, 0.5);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-      display: flex;
+      right: 19px;
+      left: auto;
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      transform: scale(0.75) translateY(12px);
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border-radius: 50%;
+      background: #0d1611;
+      border: 2px solid rgba(240, 168, 46, 0.72);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), 0 0 0 0 rgba(240, 168, 46, 0.45);
+      display: inline-flex;
       align-items: center;
-      gap: 9px;
-      z-index: 65;
+      justify-content: center;
+      z-index: 119;
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.26s ease, opacity 0.22s ease;
+      transition: transform 0.24s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
+      cursor: pointer;
     }
-    .sm-mini-bar.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .sm-mini-bar.show {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      animation: smFabPulse 2.2s ease-in-out infinite;
+    }
+    .sm-mini-bar:active { transform: scale(0.93); }
+    @keyframes smFabPulse {
+      0%, 100% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), 0 0 0 0 rgba(240, 168, 46, 0.42); }
+      50% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), 0 0 0 7px rgba(240, 168, 46, 0); }
+    }
+    .sm-mini-bar .sm-mini-meta,
+    .sm-mini-bar #smMiniClose,
+    .sm-mini-bar .sm-mini-eq { display: none !important; }
+    .sm-mini-bar #smMiniToggle {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #f0a82e;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .sm-mini-bar::after {
+      content: attr(data-ch);
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #f0a82e;
+      color: #0b1410;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
     .sm-mini-eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; flex-shrink: 0; }
     .sm-mini-eq i { width: 2.5px; border-radius: 999px; background: var(--gold-soft); animation: smEqBar 0.75s ease-in-out infinite; }
     .sm-mini-eq i:nth-child(1) { height: 6px; }
@@ -3997,13 +4046,15 @@
     function updateMiniBar() {
       const hasTrack = playingIdx >= 0;
       const isPlaying = hasTrack && !audio.paused && !audio.ended;
-      const show = hasTrack && !shellInView && !miniDismissed;
+      const show = isPlaying && !shellInView && !miniDismissed;
       miniBar.classList.toggle('show', show);
       miniBar.classList.toggle('is-paused', !isPlaying);
       if (hasTrack) {
         miniLbl.textContent = isPlaying ? 'Dinleniyor' : 'Duraklatıldı';
         miniTitle.textContent = (playingIdx + 1) + '. ' + CHAPTERS[playingIdx].title;
         miniToggle.textContent = isPlaying ? '❚❚' : '▶';
+        miniBar.setAttribute('data-ch', String(playingIdx + 1));
+        miniBar.setAttribute('title', (playingIdx + 1) + '. ' + CHAPTERS[playingIdx].title + ' — Duraklat');
       }
     }
 
