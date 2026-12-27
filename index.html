@@ -1303,7 +1303,9 @@
         right: max(16px, calc(50% - 224px));
       }
       .sm-mini-bar {
-        right: max(19px, calc(50% - 221px));
+        right: max(19px, calc(50% - 221px)) !important;
+        left: auto !important;
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
       }
       .velo-toggle {
         left: max(16px, calc(50% - 224px)) !important;
