@@ -2485,6 +2485,39 @@
     }
 
 </style>
+
+<style id="vtLandscapeDrawerFix">
+.drawer{z-index:120!important}
+.drawer-backdrop{z-index:110!important}
+@media (orientation: landscape) and (max-height: 540px){
+  .drawer-backdrop{
+    left:max(0px, calc(50% - 240px))!important;
+    right:max(0px, calc(50% - 240px))!important;
+    width:auto!important;
+    max-width:480px!important;
+    margin:0 auto!important;
+  }
+  .drawer{
+    right:max(0px, calc(50% - 240px))!important;
+    left:auto!important;
+    width:min(300px, 84vw)!important;
+    max-width:420px!important;
+    overflow-y:auto!important;
+    padding:14px 18px!important;
+    gap:4px!important;
+    clip-path:inset(0 0 0 0)!important;
+    opacity:0!important;
+    transform:translateX(28px)!important;
+    transition:transform .24s cubic-bezier(.22,.9,.32,1), opacity .2s ease!important;
+  }
+  .drawer.open{
+    opacity:1!important;
+    transform:translateX(0)!important;
+    visibility:visible!important;
+  }
+  .drawer a.d-link{padding:9px 12px!important;font-size:14px!important}
+}
+</style>
 </head>
 <body>
   <div class="scroll-prog" id="scrollProg"></div>
