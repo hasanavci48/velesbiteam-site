@@ -2484,7 +2484,226 @@
       .sm-eq i, .sm-road-track, .sm-wind i, .sm-mini-eq i { animation: none !important; }
     }
 
-</style>
+
+    /* === VELESBITEAM QR APK İndirme Sistemi === */
+    .vt-qr-card {
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(46, 168, 106, 0.16), transparent 48%),
+        radial-gradient(circle at 92% 85%, rgba(240, 168, 46, 0.14), transparent 46%),
+        linear-gradient(155deg, #12261b 0%, #0d1a13 100%);
+      border: 1px solid rgba(240, 168, 46, 0.34);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .vt-qr-frame {
+      position: relative;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 12px;
+      border: 2px solid rgba(240, 168, 46, 0.72);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .vt-qr-frame img {
+      width: 168px;
+      height: 168px;
+      display: block;
+      border-radius: 8px;
+      background: #f3f6f4;
+      object-fit: contain;
+    }
+    .vt-qr-frame-cap {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #0e2518;
+      text-transform: uppercase;
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .vt-qr-info {
+      min-width: 0;
+    }
+    .vt-qr-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(240, 168, 46, 0.13);
+      border: 1px solid rgba(240, 168, 46, 0.35);
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .vt-qr-info h3 {
+      font-size: clamp(20px, 2.6vw, 25px);
+      line-height: 1.22;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+    .vt-qr-info p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      max-width: 54ch;
+    }
+    .vt-qr-url-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(7, 14, 10, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d6e4dc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .vt-qr-url-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vt-qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .vt-qr-actions .btn {
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+    .vt-qr-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #8fa397;
+    }
+
+    /* Quick QR Popup Modal */
+    .vt-qr-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(4, 9, 6, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .vt-qr-modal-bg.open {
+      display: flex;
+    }
+    .vt-qr-modal {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 24px;
+      padding: 24px 22px 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(46, 168, 106, 0.18), transparent 55%),
+        linear-gradient(165deg, #12261b 0%, #0b1610 100%);
+      border: 1px solid rgba(240, 168, 46, 0.42);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      animation: vtQrPop 0.2s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+    @keyframes vtQrPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .vt-qr-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .vt-qr-modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+    .vt-qr-modal .vt-qr-frame {
+      margin: 12px auto 14px;
+      width: fit-content;
+    }
+    .vt-qr-modal .vt-qr-frame img {
+      width: 204px;
+      height: 204px;
+    }
+    .vt-qr-modal h3 {
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .vt-qr-modal-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .vt-qr-modal .vt-qr-url-pill {
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .vt-qr-modal .vt-qr-actions {
+      justify-content: center;
+    }
+    .vt-qr-modal .vt-qr-actions .btn {
+      flex: 1 1 140px;
+      justify-content: center;
+    }
+
+    @media (max-width: 720px) {
+      .vt-qr-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 22px 18px;
+        gap: 18px;
+      }
+      .vt-qr-frame {
+        margin: 0 auto;
+      }
+      .vt-qr-info p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .vt-qr-url-pill {
+        justify-content: center;
+      }
+      .vt-qr-actions {
+        justify-content: center;
+      }
+    }
+
+  </style>
 
 <style id="vtLandscapeDrawerFix">
 .drawer{z-index:120!important}
@@ -2598,6 +2817,7 @@
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
                   APK İndir
                 </a>
+                <button type="button" class="btn btn-ghost" data-qr-open="true" aria-haspopup="dialog" aria-controls="vtQrModal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> QR ile İndir</button>
                 <a class="btn btn-ghost" href="#ozellikler">Özellikleri Gör</a>
               </div>
             </div>
@@ -3022,6 +3242,27 @@
           </div>
         </div>
 
+        <div class="vt-qr-card reveal" id="vtQrCard">
+          <div class="vt-qr-frame">
+            <img id="vtQrImgCard" alt="VELESBITEAM Android APK indirme QR kodu" loading="lazy" width="168" height="168" />
+            <div class="vt-qr-frame-cap">VELESBITEAM</div>
+          </div>
+          <div class="vt-qr-info">
+            <div class="vt-qr-kicker"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> QR ile Hızlı İndirme</div>
+            <h3>Kameranla okut, APK&rsquo;yı doğrudan indir</h3>
+            <p>Başka bir telefondan ya da bilgisayardan bakıyorsan Android telefonunun kamerasını QR koda tut; doğrudan en güncel <strong>VELESBITEAM</strong> APK dosyası insin.</p>
+            <div class="vt-qr-url-pill" title="QR kodun yönlendirdiği APK bağlantısı">
+              <span id="vtQrUrlCard">https://hasanavci48.github.io/velesbiteam-site/velesbiteam.apk</span>
+            </div>
+            <div class="vt-qr-actions">
+              <a class="btn btn-primary" href="./velesbiteam.apk" download="velesbiteam.apk" data-apk-trigger="true">APK İndir</a>
+              <button type="button" class="btn btn-ghost" data-qr-download="true">QR&rsquo;ı İndir</button>
+              <button type="button" class="btn btn-ghost" data-qr-copy="true">Linki Kopyala</button>
+            </div>
+            <div class="vt-qr-note">QR kodu otomatik olarak bu sitenin canlı APK adresini kullanır; alan adı değiştiğinde güncelleme gerekmez.</div>
+          </div>
+        </div>
+
         <div class="changelog-box reveal">
           <div class="cl-head">
             <strong>Son Sürümde Öne Çıkanlar</strong>
@@ -3101,6 +3342,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               APK İndir
             </a>
+            <button type="button" class="btn btn-ghost" data-qr-open="true" aria-haspopup="dialog" aria-controls="vtQrModal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> QR ile İndir</button>
           </div>
         </div>
       </div>
@@ -4338,6 +4580,159 @@
     });
 
     render();
+  })();
+  </script>
+
+
+  <!-- VELESBITEAM QR Popup Modal -->
+  <div class="vt-qr-modal-bg" id="vtQrModal" role="dialog" aria-modal="true" aria-labelledby="vtQrModalTitle" aria-hidden="true">
+    <div class="vt-qr-modal">
+      <button type="button" class="vt-qr-modal-close" id="vtQrModalClose" aria-label="QR penceresini kapat">&times;</button>
+      <div class="vt-qr-kicker" style="margin-bottom:6px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> Android APK</div>
+      <h3 id="vtQrModalTitle">QR Kod ile APK İndir</h3>
+      <p class="vt-qr-modal-sub">Telefon kamerasını okut, kurulum dosyası anında insin.</p>
+      <div class="vt-qr-frame">
+        <img id="vtQrImgModal" alt="VELESBITEAM APK QR kodu" width="204" height="204" />
+        <div class="vt-qr-frame-cap">VELESBITEAM</div>
+      </div>
+      <div class="vt-qr-url-pill">
+        <span id="vtQrUrlModal">https://hasanavci48.github.io/velesbiteam-site/velesbiteam.apk</span>
+      </div>
+      <div class="vt-qr-actions">
+        <a class="btn btn-primary" href="./velesbiteam.apk" download="velesbiteam.apk" data-apk-trigger="true">APK İndir</a>
+        <button type="button" class="btn btn-ghost" data-qr-download="true">QR&rsquo;ı İndir</button>
+        <button type="button" class="btn btn-ghost" data-qr-copy="true">Linki Kopyala</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const FALLBACK_APK_URL = "https://hasanavci48.github.io/velesbiteam-site/velesbiteam.apk";
+    const QR_API_BASE = "https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=12&ecc=H&color=0e2518&bgcolor=ffffff&data=";
+
+    function resolveApkUrl() {
+      try {
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          return new URL("./velesbiteam.apk", location.href).href;
+        }
+      } catch (_) {}
+      return FALLBACK_APK_URL;
+    }
+
+    const apkUrl = resolveApkUrl();
+    const qrSrc = QR_API_BASE + encodeURIComponent(apkUrl);
+
+    const imgCard = document.getElementById("vtQrImgCard");
+    const imgModal = document.getElementById("vtQrImgModal");
+    const urlCard = document.getElementById("vtQrUrlCard");
+    const urlModal = document.getElementById("vtQrUrlModal");
+    const modalBg = document.getElementById("vtQrModal");
+    const modalClose = document.getElementById("vtQrModalClose");
+
+    if (imgCard) imgCard.src = qrSrc;
+    if (imgModal) imgModal.src = qrSrc;
+    if (urlCard) urlCard.textContent = apkUrl;
+    if (urlModal) urlModal.textContent = apkUrl;
+
+    function notify(msg) {
+      const el = document.getElementById("apkToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__vtQrToastT);
+      window.__vtQrToastT = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function openModal() {
+      if (!modalBg) return;
+      modalBg.classList.add("open");
+      modalBg.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      if (!modalBg) return;
+      modalBg.classList.remove("open");
+      modalBg.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("#vtQrModal [data-apk-trigger]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        try {
+          const hitUrl = "https://velesbiteam-sayac.bluejder0007.workers.dev/hit";
+          if (navigator.sendBeacon) navigator.sendBeacon(hitUrl);
+          else fetch(hitUrl, { method: "POST", keepalive: true, mode: "cors" }).catch(() => {});
+        } catch (_) {}
+      });
+    });
+
+    document.querySelectorAll("[data-qr-open]").forEach((btn) => {
+      btn.addEventListener("click", openModal);
+    });
+
+    if (modalClose) modalClose.addEventListener("click", closeModal);
+    if (modalBg) {
+      modalBg.addEventListener("click", (e) => {
+        if (e.target === modalBg) closeModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBg && modalBg.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    // Copy APK link
+    async function copyApkUrl() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(apkUrl);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = apkUrl;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        notify("APK indirme bağlantısı kopyalandı!");
+      } catch (_) {
+        notify("Bağlantı kopyalanamadı: " + apkUrl);
+      }
+    }
+
+    document.querySelectorAll("[data-qr-copy]").forEach((btn) => {
+      btn.addEventListener("click", copyApkUrl);
+    });
+
+    // Download QR PNG
+    async function downloadQrPng() {
+      try {
+        const res = await fetch(qrSrc, { mode: "cors" });
+        if (!res.ok) throw new Error("QR HTTP " + res.status);
+        const blob = await res.blob();
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = objUrl;
+        a.download = "velesbiteam-apk-qr.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(objUrl), 1500);
+        notify("QR kodu indiriliyor...");
+      } catch (_) {
+        window.open(qrSrc, "_blank", "noopener");
+        notify("QR görseli yeni sekmede açıldı.");
+      }
+    }
+
+    document.querySelectorAll("[data-qr-download]").forEach((btn) => {
+      btn.addEventListener("click", downloadQrPng);
+    });
   })();
   </script>
 
