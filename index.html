@@ -2769,6 +2769,7 @@
         </button>
       </div>
     </div>
+    <div class="vt-road-prog" id="vtRoadProg" aria-hidden="true"><div class="vt-road-fill" id="vtRoadFill"></div><img class="vt-road-mascot" id="vtRoadMascot" alt="" aria-hidden="true"></div>
   </header>
 
   <!-- Mobile Slide Drawer -->
@@ -2794,6 +2795,12 @@
   </aside>
 
   <main>
+    <div class="vt-ticker" id="vtTicker" aria-label="VELESBITEAM şeridi">
+      <div class="vt-tk-track">
+        <div class="vt-tk-grp"><span class="vt-tk-it">VELESBITEAM</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Muğla Bisiklet Kulübü</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Birlikte pedallıyoruz</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">#VELESBITEAM</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Canlı Radyo</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Gece Kokpiti</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Hikayeler</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Kulüp Akışı</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Sohbet</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">DM</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Rotalar &amp; Etkinlikler</span><span class="vt-tk-dot" aria-hidden="true">•</span></div>
+        <div class="vt-tk-grp" aria-hidden="true"><span class="vt-tk-it">VELESBITEAM</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Muğla Bisiklet Kulübü</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Birlikte pedallıyoruz</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">#VELESBITEAM</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Canlı Radyo</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Gece Kokpiti</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Hikayeler</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Kulüp Akışı</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Sohbet</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">DM</span><span class="vt-tk-dot" aria-hidden="true">•</span><span class="vt-tk-it">Rotalar &amp; Etkinlikler</span><span class="vt-tk-dot" aria-hidden="true">•</span></div>
+      </div>
+    </div>
     <!-- Hero -->
     <section class="hero" id="anasayfa">
       <div class="container">
@@ -4736,5 +4743,121 @@
   })();
   </script>
 
+
+<style id="vtRoadTickerCss">
+.vt-road-prog{
+  position:absolute;left:0;right:0;bottom:-1px;height:3px;
+  background:rgba(255,255,255,.08);z-index:65;pointer-events:none;overflow:visible;
+}
+.vt-road-fill{
+  position:absolute;left:0;top:0;height:100%;width:0%;
+  background:linear-gradient(90deg,#2f9e54 0%,#7be09c 55%,#f0a82e 100%);
+  box-shadow:0 0 8px rgba(240,168,46,.55);
+  border-radius:0 999px 999px 0;
+  will-change:width;
+}
+.vt-road-mascot{
+  position:absolute;left:0%;bottom:1px;height:28px;width:auto;
+  transform:translateX(-50%);
+  pointer-events:none;user-select:none;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));
+  transition:transform .12s ease-out;
+  will-change:left,transform;
+}
+.vt-road-mascot.riding{animation:vtPedalBob .26s ease-in-out infinite alternate}
+@keyframes vtPedalBob{
+  from{transform:translateX(-50%) translateY(0) rotate(-2deg)}
+  to{transform:translateX(-50%) translateY(-2.5px) rotate(2deg)}
+}
+@media (max-width:480px){
+  .vt-road-mascot{height:24px;bottom:0}
+}
+
+/* Kayan Şerit (Ticker) — ~30s akıcı döngü, hover/dokunma ile durur */
+.vt-ticker{
+  width:100%;overflow:hidden;
+  background:linear-gradient(90deg,rgba(13,34,22,.96) 0%,rgba(20,56,36,.94) 50%,rgba(13,34,22,.96) 100%);
+  border-bottom:1px solid rgba(240,168,46,.22);
+  height:36px;display:flex;align-items:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+  user-select:none;cursor:default;
+}
+.vt-tk-track{
+  display:flex;flex-direction:row;align-items:center;
+  width:max-content;
+  animation:vtTickerMove 30s linear infinite;
+  will-change:transform;
+}
+.vt-ticker:hover .vt-tk-track,
+.vt-ticker.paused .vt-tk-track{
+  animation-play-state:paused;
+}
+.vt-tk-grp{
+  display:flex;flex-direction:row;align-items:center;flex-shrink:0;
+}
+.vt-tk-it{
+  font-size:12.5px;font-weight:700;letter-spacing:.45px;
+  color:#e8f2ec;white-space:nowrap;padding:0 16px;
+}
+.vt-tk-it:first-child{color:#f0a82e;font-weight:900;letter-spacing:.9px}
+.vt-tk-dot{
+  color:#f0a82e;opacity:.75;font-size:12px;line-height:1;
+}
+@keyframes vtTickerMove{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .vt-tk-track{animation:none}
+  .vt-road-mascot.riding{animation:none}
+}
+</style>
+<script id="vtRoadTickerJs">
+(function(){
+  /* 1. Reuse already-embedded VELESBITEAM cycling mascot (0 extra KB) */
+  var mascot = document.getElementById('vtRoadMascot');
+  var fill   = document.getElementById('vtRoadFill');
+  var srcEl  = document.querySelector('.vt-rider-thumb, .sm-rider, img[alt="VELESBITEAM maskot"]');
+  if (mascot && srcEl && srcEl.getAttribute('src')) {
+    mascot.src = srcEl.getAttribute('src');
+  } else if (mascot) {
+    mascot.style.display = 'none';
+  }
+
+  var rideTimer = null;
+  function updateRoadProg(){
+    var doc = document.documentElement;
+    var max = Math.max(1, (doc.scrollHeight || document.body.scrollHeight) - window.innerHeight);
+    var cur = window.scrollY || doc.scrollTop || 0;
+    var pct = Math.max(0, Math.min(100, (cur / max) * 100));
+    if (fill) fill.style.width = pct.toFixed(2) + '%';
+    if (mascot) {
+      /* Keep mascot inside left/right header edges cleanly */
+      mascot.style.left = 'clamp(14px, ' + pct.toFixed(2) + '%, calc(100% - 14px))';
+      mascot.classList.add('riding');
+      clearTimeout(rideTimer);
+      rideTimer = setTimeout(function(){ mascot.classList.remove('riding'); }, 220);
+    }
+  }
+  window.addEventListener('scroll', updateRoadProg, { passive: true });
+  window.addEventListener('resize', updateRoadProg, { passive: true });
+  updateRoadProg();
+
+  /* 2. Touch/pointer pause for mobile users on the Ticker */
+  var tk = document.getElementById('vtTicker');
+  if (tk) {
+    function pauseTk(){ tk.classList.add('paused'); }
+    function resumeTk(){ tk.classList.remove('paused'); }
+    tk.addEventListener('pointerdown', pauseTk, { passive: true });
+    tk.addEventListener('pointerup', resumeTk, { passive: true });
+    tk.addEventListener('pointercancel', resumeTk, { passive: true });
+    tk.addEventListener('pointerleave', resumeTk, { passive: true });
+    tk.addEventListener('touchstart', pauseTk, { passive: true });
+    tk.addEventListener('touchend', resumeTk, { passive: true });
+    tk.addEventListener('touchcancel', resumeTk, { passive: true });
+  }
+})();
+</script>
 </body>
 </html>
