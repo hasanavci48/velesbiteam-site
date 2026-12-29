@@ -2858,6 +2858,25 @@
     </section>
 
     
+    
+    <!-- Yenice Bisiklet Festivali Live Countdown -->
+    <section id="vtFestCountdown" aria-label="Yenice Bisiklet Festivali Geri Sayım">
+      <div class="container">
+        <div class="vtf-card">
+          <div class="vtf-badge"><span class="vtf-dot"></span>30 TEMMUZ 2027 · MUĞLA</div>
+          <h2 class="vtf-title">Yenice Bisiklet Festivali</h2>
+          <p class="vtf-sub">Büyük buluşmaya kalan süre</p>
+          <div class="vtf-grid" id="vtfGrid">
+            <div class="vtf-box"><div class="vtf-num" id="vtfD">--</div><div class="vtf-lbl">GÜN</div></div>
+            <div class="vtf-box"><div class="vtf-num" id="vtfH">--</div><div class="vtf-lbl">SAAT</div></div>
+            <div class="vtf-box"><div class="vtf-num" id="vtfM">--</div><div class="vtf-lbl">DAKİKA</div></div>
+            <div class="vtf-box"><div class="vtf-num" id="vtfS">--</div><div class="vtf-lbl">SANİYE</div></div>
+          </div>
+          <div class="vtf-live-msg" id="vtfDone" style="display:none">Festival Günü Geldi! Birlikte pedallıyoruz 🚴</div>
+        </div>
+      </div>
+    </section>
+
     <!-- VELESBITEAM Media Player -->
     <section id="videolar">
       <div class="container">
@@ -4857,6 +4876,106 @@
     tk.addEventListener('touchend', resumeTk, { passive: true });
     tk.addEventListener('touchcancel', resumeTk, { passive: true });
   }
+})();
+</script>
+
+<style id="vtFestCdCss">
+#vtFestCountdown{padding:18px 0 8px}
+.vtf-card{
+  position:relative;overflow:hidden;text-align:center;
+  background:radial-gradient(circle at 50% -20%,rgba(240,168,46,.16),transparent 58%),linear-gradient(155deg,#123522 0%,#0b2015 60%,#0a1911 100%);
+  border:1.5px solid rgba(240,168,46,.42);border-radius:24px;
+  padding:26px 18px 24px;box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.vtf-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(240,168,46,.14);border:1px solid rgba(240,168,46,.45);
+  color:#f5c55a;font-size:11.5px;font-weight:800;letter-spacing:.9px;margin-bottom:10px;
+}
+.vtf-dot{width:7px;height:7px;border-radius:50%;background:#f0a82e;box-shadow:0 0 8px #f0a82e;animation:vtfPulse 1.8s ease-in-out infinite}
+@keyframes vtfPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.vtf-title{margin:0;color:#f5f7f2;font-size:clamp(1.35rem,4vw,1.9rem);font-weight:900;letter-spacing:-.02em}
+.vtf-sub{margin:4px 0 18px;color:rgba(220,232,224,.74);font-size:.9rem;font-weight:600}
+.vtf-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto;
+}
+.vtf-box{
+  background:rgba(5,14,9,.62);border:1px solid rgba(240,168,46,.28);border-radius:16px;
+  padding:14px 6px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.vtf-num{
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  min-height:42px;color:#f5f7f2;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:900;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.vtf-wheel{
+  width:.86em;height:.86em;display:inline-block;vertical-align:middle;
+  animation:vtfWheelSpin 5.5s linear infinite;flex:0 0 auto;
+}
+@keyframes vtfWheelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vtf-wheel,.vtf-dot{animation:none}}
+.vtf-lbl{color:#f0a82e;font-size:10.5px;font-weight:800;letter-spacing:1.1px}
+.vtf-live-msg{margin-top:8px;color:#f5c55a;font-size:1.1rem;font-weight:900}
+@media (max-width:460px){
+  .vtf-card{padding:22px 12px 20px;border-radius:20px}
+  .vtf-grid{gap:7px}
+  .vtf-box{padding:11px 3px 9px;border-radius:13px}
+  .vtf-lbl{font-size:9.5px;letter-spacing:.7px}
+}
+</style>
+<script id="vtFestCdJs">
+(function(){
+  var TARGET = new Date('2027-07-30T00:00:00+03:00').getTime();
+  var wheelSvg = (function(){
+    var sp = '';
+    for (var a = 0; a < 180; a += 30) {
+      var r = a * Math.PI / 180;
+      var x = (25 * Math.cos(r)).toFixed(2), y = (25 * Math.sin(r)).toFixed(2);
+      sp += 'M' + (30 - x).toFixed(2) + ' ' + (30 - y).toFixed(2) + 'L' + (30 + Number(x)).toFixed(2) + ' ' + (30 + Number(y)).toFixed(2);
+    }
+    return '<svg class="vtf-wheel" viewBox="0 0 60 60" aria-label="0" role="img">'
+      + '<circle cx="30" cy="30" r="24" fill="none" stroke="#f28c28" stroke-width="6.5"/>'
+      + '<path d="' + sp + '" fill="none" stroke="#f4f7f2" stroke-width="1.5" stroke-linecap="round"/>'
+      + '<circle cx="30" cy="30" r="4.6" fill="#f28c28"/>'
+      + '</svg>';
+  })();
+  function fmtDigits(n, pad){
+    var str = String(n);
+    while (str.length < pad) str = '0' + str;
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      out += (str[i] === '0') ? wheelSvg : '<span>' + str[i] + '</span>';
+    }
+    return out;
+  }
+  function tick(){
+    var eD = document.getElementById('vtfD');
+    var eH = document.getElementById('vtfH');
+    var eM = document.getElementById('vtfM');
+    var eS = document.getElementById('vtfS');
+    var eG = document.getElementById('vtfGrid');
+    var eDone = document.getElementById('vtfDone');
+    if (!eD || !eH || !eM || !eS) return;
+    var diff = TARGET - Date.now();
+    if (diff <= 0) {
+      if (eG) eG.style.display = 'none';
+      if (eDone) eDone.style.display = 'block';
+      return;
+    }
+    var sec = Math.floor(diff / 1000);
+    var d = Math.floor(sec / 86400);
+    var h = Math.floor((sec % 86400) / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var sc = sec % 60;
+    eD.innerHTML = fmtDigits(d, 3);
+    eH.innerHTML = fmtDigits(h, 2);
+    eM.innerHTML = fmtDigits(m, 2);
+    eS.innerHTML = fmtDigits(sc, 2);
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 </body>
