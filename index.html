@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1410" />
   <meta name="description" content="VELESBITEAM — Muğla bisiklet kulübü için sürüş takibi, gece kokpiti, etkinlik takvimi, canlı radyo, kulüp akışı ve 10 farklı tema tek uygulamada." />
   <meta property="og:type" content="website" />
@@ -7277,5 +7277,15 @@ html[data-vt-site-theme="light"] #mobileDrawer .vt-menu-wm{
   }
 }
 </style>
+
+<style id="vtNoZoomCss">
+html, body{touch-action:pan-x pan-y!important;-webkit-text-size-adjust:100%!important}
+</style>
+<script id="vtNoZoomJs">
+(function(){
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, { passive: false });
+  document.addEventListener('gesturechange', function(e){ e.preventDefault(); }, { passive: false });
+})();
+</script>
 </body>
 </html>
