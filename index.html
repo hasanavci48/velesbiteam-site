@@ -3122,6 +3122,19 @@ html[data-vt-site-theme="light"] .vt-forma-brand{
                 <button type="button" class="btn btn-ghost" data-qr-open="true" aria-haspopup="dialog" aria-controls="vtQrModal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> QR ile İndir</button>
                 <a class="btn btn-ghost" href="#ozellikler">Özellikleri Gör</a>
               </div>
+              <div class="vt-ios-only vt-ios-box" role="region" aria-label="iPhone ve iPad için web uygulaması">
+                <a class="btn btn-primary vt-ios-btn" href="https://hasanavci48.github.io/velesbiteam/" rel="noopener">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  iPhone’da Web’den Aç
+                </a>
+                <div class="vt-ios-tip">
+                  <span class="vt-ios-chip">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                    iPhone / iPad için kolay kurulum
+                  </span>
+                  <p>Safari’de açıp <strong>Paylaş → Ana Ekrana Ekle</strong> diyerek uygulama gibi kullanabilirsin.</p>
+                </div>
+              </div>
               <div class="vt-apk-trust" role="note" aria-label="APK sürüm ve güvenlik bilgisi">
                 <div class="vt-apk-trust-meta">
                   <span class="vt-apk-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>v1.0.0</span>
@@ -3765,6 +3778,19 @@ html[data-vt-site-theme="light"] .vt-forma-brand{
               APK İndir
             </a>
             <button type="button" class="btn btn-ghost" data-qr-open="true" aria-haspopup="dialog" aria-controls="vtQrModal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> QR ile İndir</button>
+          </div>
+          <div class="vt-ios-only vt-ios-box vt-ios-box-center" role="region" aria-label="iPhone ve iPad için web uygulaması">
+            <a class="btn btn-primary vt-ios-btn" href="https://hasanavci48.github.io/velesbiteam/" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              iPhone’da Web’den Aç
+            </a>
+            <div class="vt-ios-tip">
+              <span class="vt-ios-chip">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                iPhone / iPad için kolay kurulum
+              </span>
+              <p>Safari’de açıp <strong>Paylaş → Ana Ekrana Ekle</strong> diyerek uygulama gibi kullanabilirsin.</p>
+            </div>
           </div>
           <div class="vt-apk-trust vt-apk-trust-center" role="note" aria-label="APK sürüm ve güvenlik bilgisi">
             <div class="vt-apk-trust-meta">
@@ -6452,6 +6478,130 @@ html[data-vt-site-theme="light"] .vt-uk-foot{border-top-color:rgba(31,77,54,.12)
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && modal.classList.contains('open')) setOpen(false);
   });
+})();
+</script>
+
+<style id="vtIosSmartCss">
+/* Android ve masaüstünde iOS kutuları tamamen gizli kalır */
+.vt-ios-only{display:none!important}
+
+/* Yalnızca iPhone / iPad cihazlarda devreye girer */
+html.vt-is-ios .vt-ios-only{display:flex!important}
+html.vt-is-ios .apk-meta,
+html.vt-is-ios .apk-actions,
+html.vt-is-ios .cta-box .hero-btns,
+html.vt-is-ios .vt-apk-trust,
+html.vt-is-ios [data-qr-open]{display:none!important}
+
+.vt-ios-box{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  margin-top:4px;
+  width:100%;
+  box-sizing:border-box;
+}
+.vt-ios-box-center{
+  align-items:center;
+  text-align:center;
+  max-width:440px;
+  margin:14px auto 0;
+}
+.vt-ios-btn{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.vt-ios-tip{
+  width:100%;
+  box-sizing:border-box;
+  padding:10px 13px;
+  border-radius:14px;
+  border:1px solid rgba(46,160,104,.28);
+  background:rgba(16,42,28,.55);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.vt-ios-box-center .vt-ios-tip{align-items:center}
+.vt-ios-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:800;
+  color:#4ade80;
+  line-height:1.3;
+}
+.vt-ios-chip svg{
+  width:14px;
+  height:14px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
+}
+.vt-ios-tip p{
+  margin:0!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+  color:var(--muted,rgba(235,244,238,.8))!important;
+}
+.vt-ios-tip strong{color:var(--gold,#f0a82e);font-weight:700}
+
+html[data-vt-site-theme="light"] .vt-ios-tip{
+  background:rgba(31,77,54,.07);
+  border-color:rgba(31,77,54,.22);
+}
+html[data-vt-site-theme="light"] .vt-ios-chip{color:#176940}
+html[data-vt-site-theme="light"] .vt-ios-tip p{color:#2d4537!important}
+html[data-vt-site-theme="light"] .vt-ios-tip strong{color:#9a6208}
+
+@media (orientation: landscape) and (max-height: 540px){
+  html.vt-is-ios .vt-ios-box{
+    align-items:center;
+    text-align:center;
+    max-width:420px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  html.vt-is-ios .vt-ios-tip{
+    padding:8px 12px;
+    align-items:center;
+  }
+}
+</style>
+<script id="vtIosSmartJs">
+(function(){
+  var WEB_APP_URL = "https://hasanavci48.github.io/velesbiteam/";
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!isIOS) return;
+
+  document.documentElement.classList.add('vt-is-ios');
+
+  function patchIosLinks(){
+    var triggers = document.querySelectorAll('a[data-apk-trigger]');
+    for (var i = 0; i < triggers.length; i++){
+      var a = triggers[i];
+      a.setAttribute('href', WEB_APP_URL);
+      a.removeAttribute('download');
+      a.removeAttribute('data-apk-trigger');
+      a.setAttribute('rel', 'noopener');
+      var txt = (a.textContent || '').trim();
+      if (/APK/i.test(txt)){
+        a.textContent = /Katıl/i.test(txt) ? 'Web’den Aç / Katıl' : 'Web’den Aç';
+      }
+    }
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', patchIosLinks);
+  } else {
+    patchIosLinks();
+  }
 })();
 </script>
 </body>
