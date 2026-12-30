@@ -3122,6 +3122,16 @@ html[data-vt-site-theme="light"] .vt-forma-brand{
                 <button type="button" class="btn btn-ghost" data-qr-open="true" aria-haspopup="dialog" aria-controls="vtQrModal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> QR ile İndir</button>
                 <a class="btn btn-ghost" href="#ozellikler">Özellikleri Gör</a>
               </div>
+              <div class="vt-apk-trust" role="note" aria-label="APK sürüm ve güvenlik bilgisi">
+                <div class="vt-apk-trust-meta">
+                  <span class="vt-apk-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>v1.0.0</span>
+                  <span class="vt-apk-sep">·</span>
+                  <span>3.7 MB</span>
+                  <span class="vt-apk-sep">·</span>
+                  <span>Son güncelleme: 30 Aralık 2026</span>
+                </div>
+                <p class="vt-apk-trust-note">Play Store dışı kurulumlarda Android’in <button type="button" class="vt-unknown-trigger" data-vt-unknown-open="true" aria-haspopup="dialog" aria-controls="vtUnknownModal">“Bilinmeyen kaynak”<span class="vt-unknown-q" aria-hidden="true">?</span></button> uyarısı normaldir; dosya doğrudan resmi VELESBITEAM sayfasından indirilir.</p>
+              </div>
             </div>
 
           </div>
@@ -3755,6 +3765,16 @@ html[data-vt-site-theme="light"] .vt-forma-brand{
               APK İndir
             </a>
             <button type="button" class="btn btn-ghost" data-qr-open="true" aria-haspopup="dialog" aria-controls="vtQrModal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 17h4v4h-4"/></svg> QR ile İndir</button>
+          </div>
+          <div class="vt-apk-trust vt-apk-trust-center" role="note" aria-label="APK sürüm ve güvenlik bilgisi">
+            <div class="vt-apk-trust-meta">
+              <span class="vt-apk-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>v1.0.0</span>
+              <span class="vt-apk-sep">·</span>
+              <span>3.7 MB</span>
+              <span class="vt-apk-sep">·</span>
+              <span>Son güncelleme: 30 Aralık 2026</span>
+            </div>
+            <p class="vt-apk-trust-note">Play Store dışı kurulumlarda Android’in <button type="button" class="vt-unknown-trigger" data-vt-unknown-open="true" aria-haspopup="dialog" aria-controls="vtUnknownModal">“Bilinmeyen kaynak”<span class="vt-unknown-q" aria-hidden="true">?</span></button> uyarısı normaldir; dosya doğrudan resmi VELESBITEAM sayfasından indirilir.</p>
           </div>
         </div>
       </div>
@@ -6044,6 +6064,394 @@ body:has(.anthem-dl-btn.show):has(.sm-mini-bar.show) #vtThemeFabWrap{
     }, 450);
   }
   window.addEventListener('scroll', hideWhileScrolling, { passive: true });
+})();
+</script>
+
+<style id="vtApkTrustCss">
+.vt-apk-trust{
+  margin-top:12px;
+  padding:10px 13px;
+  border-radius:14px;
+  border:1px solid rgba(46,160,104,.28);
+  background:rgba(16,42,28,.55);
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  text-align:left;
+}
+.vt-apk-trust-center{
+  max-width:460px;
+  margin:14px auto 0;
+  text-align:center;
+  align-items:center;
+}
+.vt-apk-trust-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--text,#f5f7f5);
+  line-height:1.35;
+}
+.vt-apk-trust-center .vt-apk-trust-meta{justify-content:center}
+.vt-apk-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#4ade80;
+  font-weight:800;
+}
+.vt-apk-chip svg{
+  width:14px;
+  height:14px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
+}
+.vt-apk-sep{opacity:.45}
+.vt-apk-trust-note{
+  margin:0!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+  color:var(--muted,rgba(235,244,238,.78))!important;
+}
+.vt-apk-trust-note strong{color:var(--gold,#f0a82e);font-weight:700}
+html[data-vt-site-theme="light"] .vt-apk-trust{
+  background:rgba(31,77,54,.07);
+  border-color:rgba(31,77,54,.22);
+}
+html[data-vt-site-theme="light"] .vt-apk-trust-meta{color:#12241a}
+html[data-vt-site-theme="light"] .vt-apk-chip{color:#176940}
+html[data-vt-site-theme="light"] .vt-apk-trust-note{color:#2d4537!important}
+html[data-vt-site-theme="light"] .vt-apk-trust-note strong{color:#9a6208}
+</style>
+
+<style id="vtUnknownModalCss">
+.vt-unknown-trigger{
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  background:transparent;
+  padding:0;
+  margin:0;
+  font:inherit;
+  font-weight:700;
+  color:var(--gold,#f0a82e);
+  text-decoration:underline;
+  text-decoration-style:dashed;
+  text-underline-offset:3px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  transition:opacity .16s ease,color .16s ease;
+}
+.vt-unknown-trigger:hover{opacity:.88}
+.vt-unknown-trigger:focus-visible{outline:2px solid var(--gold,#f0a82e);outline-offset:2px;border-radius:4px}
+.vt-unknown-q{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:rgba(240,168,46,.18);
+  border:1px solid rgba(240,168,46,.5);
+  color:var(--gold,#f0a82e);
+  font-size:10px;
+  font-weight:900;
+  line-height:1;
+  text-decoration:none;
+}
+html[data-vt-site-theme="light"] .vt-unknown-trigger{color:#9a6208}
+html[data-vt-site-theme="light"] .vt-unknown-q{
+  background:rgba(154,98,8,.12);
+  border-color:rgba(154,98,8,.42);
+  color:#9a6208;
+}
+
+/* Modal Backdrop & Dialog */
+.vt-uk-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(5,12,8,.76);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.vt-uk-backdrop.open{
+  opacity:1;
+  pointer-events:auto;
+}
+.vt-uk-dialog{
+  width:min(520px,100%);
+  max-height:min(86vh,720px);
+  display:flex;
+  flex-direction:column;
+  border-radius:20px;
+  border:1px solid rgba(240,168,46,.38);
+  background:linear-gradient(165deg,#122419 0%,#0b1710 100%);
+  color:#f5f7f5;
+  box-shadow:0 24px 60px rgba(0,0,0,.62);
+  transform:translateY(14px) scale(.97);
+  transition:transform .24s cubic-bezier(.22,.9,.32,1);
+  overflow:hidden;
+}
+.vt-uk-backdrop.open .vt-uk-dialog{
+  transform:translateY(0) scale(1);
+}
+.vt-uk-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 18px 14px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  flex-shrink:0;
+}
+.vt-uk-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.vt-uk-icon{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:rgba(46,160,104,.18);
+  border:1px solid rgba(46,160,104,.4);
+  color:#4ade80;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.vt-uk-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.vt-uk-head h3{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  line-height:1.25;
+  color:#f5f7f5;
+}
+.vt-uk-head small{
+  display:block;
+  margin-top:2px;
+  font-size:12px;
+  color:rgba(235,244,238,.7);
+}
+.vt-uk-close{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);
+  color:#f5f7f5;
+  font-size:20px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:background .15s ease,border-color .15s ease;
+}
+.vt-uk-close:hover{background:rgba(255,255,255,.14);border-color:rgba(240,168,46,.5)}
+.vt-uk-body{
+  padding:14px 18px 18px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.vt-uk-card{
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.04);
+}
+.vt-uk-card h4{
+  margin:0 0 6px;
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--gold,#f0a82e);
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.vt-uk-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:rgba(240,168,46,.18);
+  border:1px solid rgba(240,168,46,.45);
+  color:var(--gold,#f0a82e);
+  font-size:11px;
+  font-weight:900;
+  flex-shrink:0;
+}
+.vt-uk-card p{
+  margin:0;
+  font-size:13px;
+  line-height:1.5;
+  color:rgba(235,244,238,.88);
+}
+.vt-uk-card ul{
+  margin:8px 0 0;
+  padding-left:18px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:12.5px;
+  line-height:1.45;
+  color:rgba(235,244,238,.84);
+}
+.vt-uk-tip{
+  padding:11px 14px;
+  border-radius:14px;
+  border:1px solid rgba(74,222,128,.32);
+  background:rgba(26,77,50,.28);
+  font-size:12.5px;
+  line-height:1.48;
+  color:#e7f7ee;
+}
+.vt-uk-tip strong{color:#4ade80}
+.vt-uk-foot{
+  padding:12px 18px 14px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  justify-content:flex-end;
+  flex-shrink:0;
+}
+.vt-uk-done{
+  appearance:none;
+  border:0;
+  border-radius:999px;
+  padding:9px 20px;
+  background:linear-gradient(135deg,#f0a82e,#d98d14);
+  color:#111;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+}
+.vt-uk-done:active{transform:scale(.96)}
+
+/* Light theme support */
+html[data-vt-site-theme="light"] .vt-uk-dialog{
+  background:linear-gradient(165deg,#f9fbf9 0%,#eef4f0 100%);
+  color:#12241a;
+  border-color:rgba(31,77,54,.28);
+  box-shadow:0 24px 60px rgba(10,30,18,.28);
+}
+html[data-vt-site-theme="light"] .vt-uk-head{border-bottom-color:rgba(31,77,54,.12)}
+html[data-vt-site-theme="light"] .vt-uk-head h3{color:#12241a}
+html[data-vt-site-theme="light"] .vt-uk-head small{color:#3f594a}
+html[data-vt-site-theme="light"] .vt-uk-icon{background:rgba(23,105,64,.12);border-color:rgba(23,105,64,.3);color:#176940}
+html[data-vt-site-theme="light"] .vt-uk-close{background:rgba(31,77,54,.07);border-color:rgba(31,77,54,.18);color:#12241a}
+html[data-vt-site-theme="light"] .vt-uk-card{background:rgba(255,255,255,.78);border-color:rgba(31,77,54,.14)}
+html[data-vt-site-theme="light"] .vt-uk-card h4{color:#9a6208}
+html[data-vt-site-theme="light"] .vt-uk-num{background:rgba(154,98,8,.1);border-color:rgba(154,98,8,.35);color:#9a6208}
+html[data-vt-site-theme="light"] .vt-uk-card p,
+html[data-vt-site-theme="light"] .vt-uk-card ul{color:#233b2d}
+html[data-vt-site-theme="light"] .vt-uk-tip{background:rgba(23,105,64,.1);border-color:rgba(23,105,64,.28);color:#17422b}
+html[data-vt-site-theme="light"] .vt-uk-tip strong{color:#145a36}
+html[data-vt-site-theme="light"] .vt-uk-foot{border-top-color:rgba(31,77,54,.12)}
+
+@media (orientation: landscape) and (max-height: 540px){
+  .vt-uk-backdrop{padding:10px}
+  .vt-uk-dialog{max-height:92vh;border-radius:16px}
+  .vt-uk-head{padding:11px 14px 10px}
+  .vt-uk-body{padding:10px 14px 12px;gap:8px}
+  .vt-uk-foot{padding:9px 14px 10px}
+}
+</style>
+
+<div class="vt-uk-backdrop" id="vtUnknownModal" role="dialog" aria-modal="true" aria-labelledby="vtUnknownTitle" aria-hidden="true">
+  <div class="vt-uk-dialog">
+    <div class="vt-uk-head">
+      <div class="vt-uk-title-wrap">
+        <span class="vt-uk-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <div>
+          <h3 id="vtUnknownTitle">Bilinmeyen Kaynaklardan Kurulum</h3>
+          <small>Android APK kurulumu için 3 kolay yöntem</small>
+        </div>
+      </div>
+      <button type="button" class="vt-uk-close" id="vtUnknownClose" aria-label="Kapat">×</button>
+    </div>
+    <div class="vt-uk-body">
+      <div class="vt-uk-card">
+        <h4><span class="vt-uk-num">1</span>Tarayıcıdan (Chrome) İndirip Kurma</h4>
+        <p>APK dosyasını indirirken <em>“Bu türden dosyalar cihazınıza zarar verebilir, yine de indirmek istiyor musunuz?”</em> uyarısı çıkarsa <strong>Tamam</strong> diyerek indirmeyi başlatın. İndirme bitince dosyaya dokunun. İzin uyarısı çıkarsa <strong>Ayarlar</strong> → <strong>Bu kaynağa izin ver</strong> seçeneğini açın, geri dönüp <strong>Yükle</strong> deyin.</p>
+      </div>
+      <div class="vt-uk-card">
+        <h4><span class="vt-uk-num">2</span>Dosya Yöneticisinden Bulma</h4>
+        <p>İndirdiğiniz dosyayı göremiyorsanız telefonunuzdaki <strong>Dosyalarım / Dosya Yöneticisi</strong> uygulamasına girin. <strong>Dahili depolama → Download</strong> (veya <strong>İndirilenler</strong>) klasöründeki APK dosyasına dokunup <strong>Ayarlar → Bu kaynağa izin ver → Geri → Yükle</strong> adımlarını izleyin.</p>
+      </div>
+      <div class="vt-uk-card">
+        <h4><span class="vt-uk-num">3</span>Ayarlardan Açma ve Kapatma</h4>
+        <p><strong>Ayarlar → Biyometrik veriler ve güvenlik</strong> (veya güvenlik menüsü) → <strong>Bilinmeyen uygulamaları yükle</strong> bölümüne girin:</p>
+        <ul>
+          <li>Yalnızca <strong>Chrome</strong> (tarayıcı) ve <strong>Dosyalarım</strong> için izin vermeniz yeterlidir.</li>
+          <li>Sosyal medya gibi APK indirmeyeceğiniz uygulamalara izin vermeye gerek yoktur.</li>
+          <li>İzni açtığınızda yüklemeyi açmış, kapattığınızda ise kapatmış olursunuz.</li>
+        </ul>
+      </div>
+      <div class="vt-uk-tip">
+        <strong>Pratik İpucu:</strong> Ayarlarda menü aramak yerine üstteki arama çubuğuna <strong>“bilinmeyen”</strong> yazıp çıkan <em>Bilinmeyen uygulamaları yükle</em> seçeneğine girerek tarayıcınıza veya dosya yöneticinize tek adımda izin verebilirsiniz.
+      </div>
+    </div>
+    <div class="vt-uk-foot">
+      <button type="button" class="vt-uk-done" id="vtUnknownOk">Anladım</button>
+    </div>
+  </div>
+</div>
+
+<script id="vtUnknownJs">
+(function(){
+  var modal = document.getElementById('vtUnknownModal');
+  var closeBtn = document.getElementById('vtUnknownClose');
+  var okBtn = document.getElementById('vtUnknownOk');
+  if (!modal) return;
+  function setOpen(open){
+    modal.classList.toggle('open', open);
+    modal.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open && closeBtn) setTimeout(function(){ closeBtn.focus({ preventScroll: true }); }, 60);
+  }
+  document.addEventListener('click', function(e){
+    var trg = e.target.closest && e.target.closest('[data-vt-unknown-open]');
+    if (trg){
+      e.preventDefault();
+      setOpen(true);
+    }
+  });
+  if (closeBtn) closeBtn.addEventListener('click', function(){ setOpen(false); });
+  if (okBtn) okBtn.addEventListener('click', function(){ setOpen(false); });
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) setOpen(false);
+  });
 })();
 </script>
 </body>
