@@ -5891,5 +5891,31 @@ body:has(.sm-mini-bar.show) #vtThemeFabWrap{
   .vt-tf-item{width:32px;height:32px}
 }
 </style>
+
+<style id="vtThemeFabScrollCss">
+#vtThemeFabWrap{transition:opacity .26s ease,transform .26s cubic-bezier(.22,.8,.2,1)!important}
+#vtThemeFabWrap.vt-scrolling{opacity:0!important;pointer-events:none!important;transform:translateX(14px) scale(.9)!important}
+</style>
+<script id="vtThemeFabScrollJs">
+(function(){
+  var t = null;
+  function hideWhileScrolling(){
+    var w = document.getElementById('vtThemeFabWrap');
+    var m = document.getElementById('vtThemeFabMenu');
+    if (!w) return;
+    /* Keep visible if user opened the theme menu */
+    if (m && (m.classList.contains('on') || m.classList.contains('open') || getComputedStyle(m).opacity === '1' && getComputedStyle(m).pointerEvents !== 'none')) {
+      w.classList.remove('vt-scrolling');
+      return;
+    }
+    w.classList.add('vt-scrolling');
+    clearTimeout(t);
+    t = setTimeout(function(){
+      w.classList.remove('vt-scrolling');
+    }, 450);
+  }
+  window.addEventListener('scroll', hideWhileScrolling, { passive: true });
+})();
+</script>
 </body>
 </html>
