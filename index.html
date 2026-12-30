@@ -5892,26 +5892,131 @@ body:has(.sm-mini-bar.show) #vtThemeFabWrap{
 }
 </style>
 
-<style id="vtThemeFabScrollCss">
-#vtThemeFabWrap{transition:opacity .26s ease,transform .26s cubic-bezier(.22,.8,.2,1)!important}
-#vtThemeFabWrap.vt-scrolling{opacity:0!important;pointer-events:none!important;transform:translateX(14px) scale(.9)!important}
+<style id="vtCornerStackCss">
+/* Sağ alt köşe dikey sıralama (merkez: right 45px, aralık: 10px):
+   1) Müzik (.anthem-fab, 58px)          → bottom: 18px (sabit, kaydırırken gizlenmez)
+   2) İndir (.anthem-dl-btn, 36px)       → bottom: 86px
+   3) Sesli Mod (.sm-mini-bar, 52px)     → İndir kapalıyken 86px, açıkken 132px
+   4) Tema (#vtThemeFabWrap, 46px)       → 86px / 132px / 148px / 194px */
+.anthem-fab{
+  right:16px!important;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  z-index:120!important;
+}
+.anthem-dl-btn{
+  right:27px!important;
+  bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;
+  z-index:121!important;
+  transition:bottom .24s cubic-bezier(.22,.9,.32,1),opacity .22s ease,transform .22s ease,border-color .2s ease,background .2s ease!important;
+}
+.sm-mini-bar{
+  right:19px!important;
+  left:auto!important;
+  bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;
+  z-index:122!important;
+  transition:bottom .24s cubic-bezier(.22,.9,.32,1),opacity .22s ease,transform .24s cubic-bezier(.22,1,.36,1)!important;
+}
+body:has(.anthem-dl-btn.show) .sm-mini-bar{
+  bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;
+}
+#vtThemeFabWrap{
+  right:22px!important;
+  left:auto!important;
+  bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;
+  z-index:123!important;
+  transition:bottom .24s cubic-bezier(.22,.9,.32,1),opacity .26s ease,transform .26s cubic-bezier(.22,.8,.2,1)!important;
+}
+body:has(.anthem-dl-btn.show) #vtThemeFabWrap{
+  bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;
+}
+body:has(.sm-mini-bar.show) #vtThemeFabWrap{
+  bottom:calc(148px + env(safe-area-inset-bottom,0px))!important;
+}
+body:has(.anthem-dl-btn.show):has(.sm-mini-bar.show) #vtThemeFabWrap{
+  bottom:calc(194px + env(safe-area-inset-bottom,0px))!important;
+}
+/* Kaydırırken yalnızca Müzik sabit kalır; İndir, Sesli Mod ve Tema birlikte gizlenir */
+#vtThemeFabWrap.vt-scrolling,
+.anthem-dl-btn.vt-scrolling,
+.sm-mini-bar.vt-scrolling{
+  opacity:0!important;
+  pointer-events:none!important;
+  transform:translateX(14px) scale(.9)!important;
+}
+.sm-mini-bar.show.vt-scrolling{
+  animation:none!important;
+}
+@media (orientation: landscape) and (max-height: 540px){
+  .anthem-fab{
+    right:max(16px, calc(50% - 224px))!important;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .anthem-dl-btn{
+    right:max(27px, calc(50% - 213px))!important;
+    bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .sm-mini-bar{
+    right:max(19px, calc(50% - 221px))!important;
+    bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body:has(.anthem-dl-btn.show) .sm-mini-bar{
+    bottom:calc(130px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #vtThemeFabWrap{
+    right:max(22px, calc(50% - 218px))!important;
+    left:auto!important;
+    bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body:has(.anthem-dl-btn.show) #vtThemeFabWrap{
+    bottom:calc(130px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body:has(.sm-mini-bar.show) #vtThemeFabWrap{
+    bottom:calc(146px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body:has(.anthem-dl-btn.show):has(.sm-mini-bar.show) #vtThemeFabWrap{
+    bottom:calc(192px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #vtThemeFabMenu{
+    max-height:calc(100vh - 210px)!important;
+    overflow-y:auto!important;
+  }
+}
 </style>
-<script id="vtThemeFabScrollJs">
+<script id="vtCornerStackJs">
 (function(){
   var t = null;
-  function hideWhileScrolling(){
+  function getCornerItems(){
+    return [
+      document.getElementById('vtThemeFabWrap'),
+      document.getElementById('smMiniBar'),
+      document.querySelector('.anthem-dl-btn')
+    ];
+  }
+  function isThemeMenuOpen(){
     var w = document.getElementById('vtThemeFabWrap');
     var m = document.getElementById('vtThemeFabMenu');
-    if (!w) return;
-    /* Keep visible if user opened the theme menu */
-    if (m && (m.classList.contains('on') || m.classList.contains('open') || getComputedStyle(m).opacity === '1' && getComputedStyle(m).pointerEvents !== 'none')) {
-      w.classList.remove('vt-scrolling');
-      return;
+    if (w && w.classList.contains('open')) return true;
+    if (m && (m.classList.contains('on') || m.classList.contains('open'))) return true;
+    return false;
+  }
+  function hideWhileScrolling(){
+    var items = getCornerItems();
+    var keepTheme = isThemeMenuOpen();
+    for (var i = 0; i < items.length; i++){
+      var el = items[i];
+      if (!el) continue;
+      if (i === 0 && keepTheme){
+        el.classList.remove('vt-scrolling');
+        continue;
+      }
+      el.classList.add('vt-scrolling');
     }
-    w.classList.add('vt-scrolling');
     clearTimeout(t);
     t = setTimeout(function(){
-      w.classList.remove('vt-scrolling');
+      var cur = getCornerItems();
+      for (var j = 0; j < cur.length; j++){
+        if (cur[j]) cur[j].classList.remove('vt-scrolling');
+      }
     }, 450);
   }
   window.addEventListener('scroll', hideWhileScrolling, { passive: true });
