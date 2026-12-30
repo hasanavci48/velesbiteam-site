@@ -7028,5 +7028,254 @@ main, footer{position:relative;z-index:1}
   <svg class="vt-lc vt-lc-l" viewBox="0 0 27 27" aria-hidden="true"><path d="M0 0 H27 A26 26 0 0 0 1 26 V27 H0 Z"/></svg>
   <svg class="vt-lc vt-lc-r" viewBox="0 0 27 27" aria-hidden="true"><path d="M0 0 H27 A26 26 0 0 0 1 26 V27 H0 Z"/></svg>
 </div>
+
+<style id="vtCompactMenuCss">
+/* Kompakt cam menü kartı (sağ üstteki ≡ butonunun hemen altında açılır) */
+.drawer-backdrop{
+  background:rgba(4,10,6,.42)!important;
+  -webkit-backdrop-filter:blur(2px)!important;
+  backdrop-filter:blur(2px)!important;
+}
+#mobileDrawer.drawer{
+  position:fixed!important;
+  top:72px!important;
+  right:12px!important;
+  bottom:auto!important;
+  left:auto!important;
+  width:min(232px, 68vw)!important;
+  max-width:248px!important;
+  height:auto!important;
+  max-height:calc(100vh - 96px)!important;
+  padding:12px!important;
+  border-radius:20px!important;
+  border:1px solid rgba(240,168,46,.28)!important;
+  border-left:1px solid rgba(240,168,46,.28)!important;
+  background:rgba(12,26,18,.90)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  backdrop-filter:blur(16px)!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.58)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:2px!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  clip-path:none!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:translateY(-10px) scale(.96)!important;
+  transform-origin:top right!important;
+  transition:opacity .2s ease, transform .22s cubic-bezier(.22,.9,.32,1), visibility .2s ease!important;
+  z-index:150!important;
+}
+#mobileDrawer.drawer.open{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transform:translateY(0) scale(1)!important;
+}
+#mobileDrawer .drawer-head{
+  padding:0 2px 8px!important;
+  margin-bottom:4px!important;
+  border-bottom:1px solid rgba(255,255,255,.09)!important;
+  gap:8px!important;
+  flex-shrink:0!important;
+}
+#mobileDrawer .drawer-head img{
+  width:28px!important;
+  height:28px!important;
+}
+#mobileDrawer .drawer-head .vt-forma-brand{
+  height:15px!important;
+}
+#mobileDrawer #menuCloseBtn{
+  width:30px!important;
+  height:30px!important;
+  border-radius:10px!important;
+  font-size:16px!important;
+  flex-shrink:0!important;
+}
+#mobileDrawer a.d-link{
+  padding:8px 11px!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  border-radius:11px!important;
+  line-height:1.25!important;
+  transition:background .15s ease, color .15s ease!important;
+}
+#mobileDrawer a.d-link:hover,
+#mobileDrawer a.d-link:active{
+  background:rgba(240,168,46,.14)!important;
+  color:var(--gold,#f0a82e)!important;
+}
+#mobileDrawer .drawer-cta,
+#mobileDrawer .btn-primary{
+  margin-top:8px!important;
+  padding:10px 14px!important;
+  font-size:13.5px!important;
+  border-radius:12px!important;
+  width:100%!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+}
+
+/* Açık tema uyumu */
+html[data-vt-site-theme="light"] #mobileDrawer.drawer{
+  background:rgba(246,250,247,.94)!important;
+  border-color:rgba(23,92,57,.24)!important;
+  box-shadow:0 18px 42px rgba(10,30,18,.22)!important;
+}
+html[data-vt-site-theme="light"] #mobileDrawer .drawer-head{
+  border-bottom-color:rgba(23,92,57,.12)!important;
+}
+html[data-vt-site-theme="light"] #mobileDrawer a.d-link{
+  color:#152a1e!important;
+}
+html[data-vt-site-theme="light"] #mobileDrawer a.d-link:hover,
+html[data-vt-site-theme="light"] #mobileDrawer a.d-link:active{
+  background:rgba(23,92,57,.10)!important;
+  color:#145a36!important;
+}
+
+/* Yatay mod: sabit 480px oval çerçevenin tam içinde açılır */
+@media (orientation: landscape) and (max-height: 540px){
+  #mobileDrawer.drawer{
+    top:84px!important;
+    right:max(12px, calc(50% - 228px))!important;
+    bottom:auto!important;
+    left:auto!important;
+    width:min(224px, 60vw)!important;
+    max-width:236px!important;
+    max-height:calc(100vh - 98px)!important;
+    padding:10px!important;
+    border-radius:18px!important;
+  }
+  #mobileDrawer .drawer-head{
+    padding:0 2px 6px!important;
+    margin-bottom:2px!important;
+  }
+  #mobileDrawer a.d-link{
+    padding:6px 10px!important;
+    font-size:13px!important;
+  }
+  #mobileDrawer .drawer-cta,
+  #mobileDrawer .btn-primary{
+    margin-top:6px!important;
+    padding:8px 12px!important;
+    font-size:13px!important;
+  }
+}
+</style>
+
+<style id="vtMenuWatermarkCss">
+#mobileDrawer.drawer{
+  overflow-x:hidden!important;
+}
+#mobileDrawer > :not(.vt-menu-wm){
+  position:relative;
+  z-index:1;
+}
+#mobileDrawer .vt-menu-wm{
+  position:absolute!important;
+  right:6px!important;
+  bottom:96px!important;
+  width:130px!important;
+  height:auto!important;
+  opacity:0.11!important;
+  pointer-events:none!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  z-index:0!important;
+  display:block!important;
+}
+html[data-vt-site-theme="light"] #mobileDrawer .vt-menu-wm{
+  opacity:0.08!important;
+}
+@media (orientation: landscape) and (max-height: 540px){
+  #mobileDrawer .vt-menu-wm{
+    width:108px!important;
+    right:6px!important;
+    bottom:72px!important;
+    opacity:0.10!important;
+  }
+  html[data-vt-site-theme="light"] #mobileDrawer .vt-menu-wm{
+    opacity:0.075!important;
+  }
+}
+</style>
+<script id="vtMenuWatermarkJs">
+(function(){
+  var drawer = document.getElementById('mobileDrawer');
+  if (!drawer || drawer.querySelector('.vt-menu-wm')) return;
+  var wm = document.createElement('img');
+  wm.className = 'vt-menu-wm';
+  wm.alt = '';
+  wm.setAttribute('aria-hidden', 'true');
+  drawer.appendChild(wm);
+
+  function fill(){
+    if (wm.src) return;
+    if (window.__VT_A && window.__VT_A.a0){
+      wm.src = window.__VT_A.a0;
+      return;
+    }
+    var srcLogo = document.querySelector('img[data-vt-src="a0"]');
+    if (srcLogo && srcLogo.src) wm.src = srcLogo.src;
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', fill);
+  } else {
+    fill();
+  }
+  window.addEventListener('load', fill);
+})();
+</script>
+
+<style id="vtMenuLandGridCss">
+/* Yalnızca yatay modda kompakt 2 sütunlu menü ızgarası: tüm bağlantılar + APK İndir tek ekrana sığar */
+@media (orientation: landscape) and (max-height: 540px){
+  #mobileDrawer.drawer{
+    top:76px!important;
+    right:max(12px, calc(50% - 228px))!important;
+    width:min(300px, 76vw)!important;
+    max-width:316px!important;
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    align-items:center!important;
+    gap:3px 6px!important;
+    padding:10px 12px 11px!important;
+    overflow:hidden!important;
+    max-height:calc(100vh - 90px)!important;
+  }
+  #mobileDrawer .drawer-head{
+    grid-column:1 / -1!important;
+    padding:0 2px 6px!important;
+    margin-bottom:2px!important;
+  }
+  #mobileDrawer a.d-link{
+    padding:7px 9px!important;
+    font-size:12.5px!important;
+    white-space:nowrap!important;
+    border-radius:10px!important;
+  }
+  #mobileDrawer .drawer-cta,
+  #mobileDrawer .btn-primary{
+    grid-column:1 / -1!important;
+    margin-top:6px!important;
+    padding:9px 12px!important;
+    font-size:13px!important;
+    border-radius:11px!important;
+  }
+  #mobileDrawer .vt-menu-wm{
+    width:116px!important;
+    right:12px!important;
+    bottom:48px!important;
+    opacity:0.095!important;
+  }
+  html[data-vt-site-theme="light"] #mobileDrawer .vt-menu-wm{
+    opacity:0.07!important;
+  }
+}
+</style>
 </body>
 </html>
