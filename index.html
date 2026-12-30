@@ -5924,7 +5924,26 @@ body:has(.anthem-dl-btn.show) .sm-mini-bar{
   left:auto!important;
   bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;
   z-index:123!important;
+  pointer-events:none!important;
   transition:bottom .24s cubic-bezier(.22,.9,.32,1),opacity .26s ease,transform .26s cubic-bezier(.22,.8,.2,1)!important;
+}
+#vtThemeFab{
+  pointer-events:auto!important;
+}
+#vtThemeFabWrap.vt-scrolling #vtThemeFab{
+  pointer-events:none!important;
+}
+#vtThemeFabMenu{
+  position:absolute!important;
+  right:0!important;
+  bottom:calc(100% + 10px)!important;
+  pointer-events:none!important;
+}
+#vtThemeFabWrap.open #vtThemeFabMenu{
+  pointer-events:auto!important;
+}
+#vtThemeFabWrap.open{
+  z-index:129!important;
 }
 body:has(.anthem-dl-btn.show) #vtThemeFabWrap{
   bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;
@@ -5980,6 +5999,11 @@ body:has(.anthem-dl-btn.show):has(.sm-mini-bar.show) #vtThemeFabWrap{
     max-height:calc(100vh - 210px)!important;
     overflow-y:auto!important;
   }
+  .site-header{z-index:130!important}
+  .drawer-backdrop{z-index:140!important}
+  .drawer{z-index:150!important}
+  .drawer.open{pointer-events:auto!important;visibility:visible!important}
+  #menuOpenBtn{position:relative!important;z-index:131!important;pointer-events:auto!important}
 }
 </style>
 <script id="vtCornerStackJs">
