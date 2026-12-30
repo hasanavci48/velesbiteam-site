@@ -6913,16 +6913,27 @@ main, footer{position:relative;z-index:1}
 <div id="vtTopoBg" aria-hidden="true"></div>
 
 <style id="vtLandRoundedFrameCss">
-#vtLandTopMask{display:none}
+#vtLandTopMask, #vtLandFrameOverlay{display:none}
 @media (orientation: landscape) and (max-height: 540px){
   html{
     background:#08120c!important;
-    padding-top:12px!important;
+    padding-top:0!important;
   }
   html[data-vt-site-theme="light"]{
     background:#e4ebe6!important;
   }
-  /* Üst 12px nefes boşluğunu örten şerit: kaydırılan içerik oval köşeden yukarı taşmaz */
+  /* Body kenarlıksız kalsın; sabit üst çerçeve hiç kaybolmaz */
+  body{
+    max-width:480px!important;
+    margin:0 auto!important;
+    padding-top:12px!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    overflow-x:clip!important;
+    min-height:100vh!important;
+  }
+  /* Sabit 12px üst boşluk şeridi */
   #vtLandTopMask{
     display:block!important;
     position:fixed!important;
@@ -6931,56 +6942,91 @@ main, footer{position:relative;z-index:1}
     right:0!important;
     height:12px!important;
     background:#08120c!important;
-    z-index:128!important;
+    z-index:155!important;
     pointer-events:none!important;
   }
   html[data-vt-site-theme="light"] #vtLandTopMask{
     background:#e4ebe6!important;
   }
-  /* Ortadaki 480px telefon/kart çerçevesi: üst köşeler oval + ince kenarlık */
-  body{
+  /* Sabit oval çerçeve + köşe maskeleri (asla yukarı kayıp kaybolmaz) */
+  #vtLandFrameOverlay{
+    display:block!important;
+    position:fixed!important;
+    top:12px!important;
+    bottom:0!important;
+    left:max(0px, calc(50% - 240px))!important;
+    right:max(0px, calc(50% - 240px))!important;
+    width:auto!important;
     max-width:480px!important;
     margin:0 auto!important;
-    border-top:1px solid rgba(242,193,78,.24)!important;
+    border-top:1px solid rgba(242,193,78,.28)!important;
     border-left:1px solid rgba(242,193,78,.22)!important;
     border-right:1px solid rgba(242,193,78,.22)!important;
     border-top-left-radius:26px!important;
     border-top-right-radius:26px!important;
-    overflow-x:clip!important;
-    box-shadow:0 0 54px rgba(0,0,0,.65)!important;
-    min-height:calc(100vh - 12px)!important;
+    z-index:156!important;
+    pointer-events:none!important;
+    box-sizing:border-box!important;
   }
-  html[data-vt-site-theme="light"] body{
-    border-color:rgba(23,92,57,.24)!important;
-    box-shadow:0 0 44px rgba(10,30,18,.18)!important;
+  html[data-vt-site-theme="light"] #vtLandFrameOverlay{
+    border-top-color:rgba(23,92,57,.26)!important;
+    border-left-color:rgba(23,92,57,.22)!important;
+    border-right-color:rgba(23,92,57,.22)!important;
   }
-  /* Üst bar oval köşelere tam otursun */
+  .vt-lc{
+    position:absolute;
+    top:-1px;
+    width:27px;
+    height:27px;
+    display:block;
+    pointer-events:none;
+  }
+  .vt-lc-l{left:-1px}
+  .vt-lc-r{right:-1px;transform:scaleX(-1)}
+  .vt-lc path{fill:#08120c}
+  html[data-vt-site-theme="light"] .vt-lc path{fill:#e4ebe6}
+
+  /* Sabit üst bar oval köşelerin tam içinde */
   .site-header{
+    position:fixed!important;
     top:12px!important;
-    max-width:478px!important;
+    left:max(0px, calc(50% - 240px))!important;
+    right:max(0px, calc(50% - 240px))!important;
+    width:auto!important;
+    max-width:480px!important;
     margin:0 auto!important;
-    border-top-left-radius:25px!important;
-    border-top-right-radius:25px!important;
+    border-top-left-radius:26px!important;
+    border-top-right-radius:26px!important;
     overflow:hidden!important;
+    z-index:130!important;
   }
-  /* Topoğrafya arka planı aynı oval köşeden kesilsin */
+  main{
+    padding-top:64px!important;
+  }
+  /* Topoğrafya arka planı aynı oval köşede sabit kalsın */
   #vtTopoBg{
     top:12px!important;
-    border-top-left-radius:25px!important;
-    border-top-right-radius:25px!important;
+    border-top-left-radius:26px!important;
+    border-top-right-radius:26px!important;
   }
-  /* Açılır menü ve karartma perdesi de oval köşeye hizalansın */
+  /* Açılır menü ve karartma perdesi aynı oval köşede kalsın */
   .drawer-backdrop{
     top:12px!important;
-    border-top-left-radius:25px!important;
-    border-top-right-radius:25px!important;
+    border-top-left-radius:26px!important;
+    border-top-right-radius:26px!important;
+    z-index:140!important;
   }
   .drawer{
     top:12px!important;
-    border-top-right-radius:25px!important;
+    border-top-right-radius:26px!important;
+    z-index:150!important;
   }
 }
 </style>
 <div id="vtLandTopMask" aria-hidden="true"></div>
+<div id="vtLandFrameOverlay" aria-hidden="true">
+  <svg class="vt-lc vt-lc-l" viewBox="0 0 27 27" aria-hidden="true"><path d="M0 0 H27 A26 26 0 0 0 1 26 V27 H0 Z"/></svg>
+  <svg class="vt-lc vt-lc-r" viewBox="0 0 27 27" aria-hidden="true"><path d="M0 0 H27 A26 26 0 0 0 1 26 V27 H0 Z"/></svg>
+</div>
 </body>
 </html>
