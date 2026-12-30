@@ -6657,5 +6657,225 @@ html[data-vt-site-theme="light"] .vt-wa-btn:hover{
   });
 })();
 </script>
+
+<style id="vtLandWingsCss">
+/* Varsayılan olarak (dikey telefon / masaüstü) tamamen gizli */
+.vt-land-wing{display:none!important}
+
+/* Yalnızca yatay telefon görünümünde (480px çerçevenin iki yanındaki boşlukta) görünür */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 620px){
+  .vt-land-wing{
+    display:flex!important;
+    position:fixed;
+    top:0;
+    bottom:0;
+    width:calc(50% - 240px);
+    z-index:10;
+    pointer-events:none!important;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .vt-land-left{
+    left:0;
+    background:
+      radial-gradient(circle at 88% 50%, rgba(46,160,104,.20) 0%, rgba(16,42,28,.08) 46%, transparent 78%),
+      radial-gradient(circle at 22% 18%, rgba(240,168,46,.10) 0%, transparent 55%);
+  }
+  .vt-land-right{
+    right:0;
+    background:
+      radial-gradient(circle at 12% 50%, rgba(240,168,46,.16) 0%, rgba(22,56,38,.09) 48%, transparent 78%),
+      radial-gradient(circle at 76% 82%, rgba(46,160,104,.12) 0%, transparent 56%);
+  }
+
+  /* Sol kenar: dikey bisiklet yolu + kaydırmayla inen maskot */
+  .vt-land-track{
+    position:relative;
+    width:2px;
+    height:calc(100vh - 96px);
+    max-height:360px;
+    border-radius:2px;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(240,168,46,.34) 0px,
+      rgba(240,168,46,.34) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+  .vt-land-track::before,
+  .vt-land-track::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:rgba(240,168,46,.55);
+  }
+  .vt-land-track::before{top:-4px}
+  .vt-land-track::after{bottom:-4px;background:rgba(74,222,128,.65)}
+  .vt-land-fill{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:0%;
+    border-radius:2px;
+    background:linear-gradient(to bottom, var(--gold,#f0a82e), #4ade80);
+    box-shadow:0 0 8px rgba(240,168,46,.45);
+  }
+  .vt-land-rider{
+    position:absolute;
+    left:50%;
+    top:0%;
+    transform:translate(-50%, -50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    will-change:top;
+  }
+  .vt-land-rider img{
+    width:38px;
+    height:auto;
+    display:block;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,.55));
+  }
+  .vt-land-pct{
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.04em;
+    padding:1px 5px;
+    border-radius:999px;
+    background:rgba(10,24,16,.82);
+    border:1px solid rgba(240,168,46,.38);
+    color:rgba(245,247,245,.9);
+    line-height:1.25;
+  }
+
+  /* Sağ kenar: şeffaf VELESBITEAM logosu (filigran görünümü) */
+  .vt-land-sign{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding:12px;
+    box-sizing:border-box;
+  }
+  .vt-land-logo{
+    width:min(128px, 78%);
+    height:auto;
+    display:block;
+    opacity:.26;
+    filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  html[data-vt-site-theme="light"] .vt-land-logo{
+    opacity:.22;
+    filter:drop-shadow(0 4px 12px rgba(0,0,0,.18));
+  }
+
+  /* Açık tema uyumu */
+  html[data-vt-site-theme="light"] .vt-land-left{
+    background:
+      radial-gradient(circle at 88% 50%, rgba(31,77,54,.14) 0%, transparent 72%);
+  }
+  html[data-vt-site-theme="light"] .vt-land-right{
+    background:
+      radial-gradient(circle at 12% 50%, rgba(217,141,20,.14) 0%, transparent 72%);
+  }
+  html[data-vt-site-theme="light"] .vt-land-pct{
+    background:rgba(244,247,245,.92);
+    color:#12241a;
+    border-color:rgba(31,77,54,.32);
+  }
+
+  /* Çok dar yatay ekranlarda (yan boşluk küçükse) sadece yumuşak ambiyans kalsın */
+  @media (max-width: 680px){
+    .vt-land-track, .vt-land-sign{opacity:.72;transform:scale(.84)}
+  }
+}
+</style>
+
+<div class="vt-land-wing vt-land-left" aria-hidden="true">
+  <div class="vt-land-track">
+    <div class="vt-land-fill" id="vtLandFill"></div>
+    <div class="vt-land-rider" id="vtLandRider">
+      <img id="vtLandMascot" alt="" />
+      <span class="vt-land-pct" id="vtLandPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<div class="vt-land-wing vt-land-right" aria-hidden="true">
+  <div class="vt-land-sign">
+    <img class="vt-land-logo" id="vtLandLogo" alt="" />
+  </div>
+</div>
+
+<script id="vtLandWingsJs">
+(function(){
+  var rider = document.getElementById('vtLandRider');
+  var fill = document.getElementById('vtLandFill');
+  var pctEl = document.getElementById('vtLandPct');
+  var mascot = document.getElementById('vtLandMascot');
+  if (!rider || !fill || !pctEl) return;
+
+  var logoEl = document.getElementById('vtLandLogo');
+  function loadMascot(){
+    if (mascot){
+      if (window.__VT_A && window.__VT_A.a2){
+        mascot.src = window.__VT_A.a2;
+      } else {
+        var srcImg = document.querySelector('img[data-vt-src="a2"]');
+        if (srcImg && srcImg.src) mascot.src = srcImg.src;
+      }
+    }
+    if (logoEl){
+      if (window.__VT_A && window.__VT_A.a0){
+        logoEl.src = window.__VT_A.a0;
+      } else {
+        var srcLogo = document.querySelector('img[data-vt-src="a0"]');
+        if (srcLogo && srcLogo.src) logoEl.src = srcLogo.src;
+      }
+    }
+  }
+
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var doc = document.documentElement;
+    var max = (doc.scrollHeight - window.innerHeight) || 1;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var p = Math.max(0, Math.min(1, y / max));
+    var pct = Math.round(p * 100);
+    rider.style.top = (p * 100).toFixed(2) + '%';
+    fill.style.height = (p * 100).toFixed(2) + '%';
+    pctEl.textContent = pct + '%';
+  }
+
+  function onScroll(){
+    if (!ticking){
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ loadMascot(); update(); });
+  } else {
+    loadMascot();
+    update();
+  }
+  window.addEventListener('load', function(){ loadMascot(); update(); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+</script>
 </body>
 </html>
