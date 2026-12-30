@@ -6877,5 +6877,110 @@ html[data-vt-site-theme="light"] .vt-wa-btn:hover{
   window.addEventListener('resize', onScroll, { passive: true });
 })();
 </script>
+
+<style id="vtTopoBgCss">
+#vtTopoBg{
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:0;
+  pointer-events:none!important;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420' fill='none'><path d='M-20 80 C60 20 140 130 220 75 C300 20 360 110 440 70' stroke='%234ade80' stroke-width='1.1' opacity='0.55'/><path d='M-20 120 C70 60 150 175 235 115 C315 55 370 150 440 110' stroke='%23f0a82e' stroke-width='1' opacity='0.45'/><path d='M-20 165 C80 110 155 220 245 160 C325 100 375 190 440 155' stroke='%234ade80' stroke-width='0.95' opacity='0.4'/><ellipse cx='120' cy='280' rx='95' ry='58' transform='rotate(-12 120 280)' stroke='%234ade80' stroke-width='1' opacity='0.5'/><ellipse cx='120' cy='280' rx='68' ry='40' transform='rotate(-12 120 280)' stroke='%23f0a82e' stroke-width='0.95' opacity='0.42'/><ellipse cx='120' cy='280' rx='40' ry='22' transform='rotate(-12 120 280)' stroke='%234ade80' stroke-width='0.9' opacity='0.38'/><ellipse cx='330' cy='310' rx='82' ry='52' transform='rotate(16 330 310)' stroke='%23f0a82e' stroke-width='0.95' opacity='0.42'/><ellipse cx='330' cy='310' rx='54' ry='32' transform='rotate(16 330 310)' stroke='%234ade80' stroke-width='0.9' opacity='0.4'/><ellipse cx='330' cy='310' rx='26' ry='15' transform='rotate(16 330 310)' stroke='%23f0a82e' stroke-width='0.85' opacity='0.35'/><path d='M-20 390 C90 340 175 430 270 375 C340 335 390 405 440 385' stroke='%234ade80' stroke-width='1' opacity='0.42'/></svg>");
+  background-repeat:repeat;
+  background-size:420px 420px;
+  opacity:0.14;
+}
+html[data-vt-site-theme="light"] #vtTopoBg{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420' fill='none'><path d='M-20 80 C60 20 140 130 220 75 C300 20 360 110 440 70' stroke='%23175c39' stroke-width='1.1' opacity='0.6'/><path d='M-20 120 C70 60 150 175 235 115 C315 55 370 150 440 110' stroke='%239a6208' stroke-width='1' opacity='0.45'/><path d='M-20 165 C80 110 155 220 245 160 C325 100 375 190 440 155' stroke='%23175c39' stroke-width='0.95' opacity='0.42'/><ellipse cx='120' cy='280' rx='95' ry='58' transform='rotate(-12 120 280)' stroke='%23175c39' stroke-width='1' opacity='0.52'/><ellipse cx='120' cy='280' rx='68' ry='40' transform='rotate(-12 120 280)' stroke='%239a6208' stroke-width='0.95' opacity='0.42'/><ellipse cx='120' cy='280' rx='40' ry='22' transform='rotate(-12 120 280)' stroke='%23175c39' stroke-width='0.9' opacity='0.38'/><ellipse cx='330' cy='310' rx='82' ry='52' transform='rotate(16 330 310)' stroke='%239a6208' stroke-width='0.95' opacity='0.42'/><ellipse cx='330' cy='310' rx='54' ry='32' transform='rotate(16 330 310)' stroke='%23175c39' stroke-width='0.9' opacity='0.4'/><ellipse cx='330' cy='310' rx='26' ry='15' transform='rotate(16 330 310)' stroke='%239a6208' stroke-width='0.85' opacity='0.35'/><path d='M-20 390 C90 340 175 430 270 375 C340 335 390 405 440 385' stroke='%23175c39' stroke-width='1' opacity='0.42'/></svg>");
+  opacity:0.11;
+}
+/* İçerik katmanlarını topoğrafya dokusunun üstünde tut */
+main, footer{position:relative;z-index:1}
+
+/* Yatay modda YALNIZCA ortadaki 480px çerçeve içine hapset */
+@media (orientation: landscape) and (max-height: 540px){
+  #vtTopoBg{
+    left:max(0px, calc(50% - 240px))!important;
+    right:max(0px, calc(50% - 240px))!important;
+    width:auto!important;
+    max-width:480px!important;
+    margin:0 auto!important;
+  }
+}
+</style>
+<div id="vtTopoBg" aria-hidden="true"></div>
+
+<style id="vtLandRoundedFrameCss">
+#vtLandTopMask{display:none}
+@media (orientation: landscape) and (max-height: 540px){
+  html{
+    background:#08120c!important;
+    padding-top:12px!important;
+  }
+  html[data-vt-site-theme="light"]{
+    background:#e4ebe6!important;
+  }
+  /* Üst 12px nefes boşluğunu örten şerit: kaydırılan içerik oval köşeden yukarı taşmaz */
+  #vtLandTopMask{
+    display:block!important;
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:0!important;
+    height:12px!important;
+    background:#08120c!important;
+    z-index:128!important;
+    pointer-events:none!important;
+  }
+  html[data-vt-site-theme="light"] #vtLandTopMask{
+    background:#e4ebe6!important;
+  }
+  /* Ortadaki 480px telefon/kart çerçevesi: üst köşeler oval + ince kenarlık */
+  body{
+    max-width:480px!important;
+    margin:0 auto!important;
+    border-top:1px solid rgba(242,193,78,.24)!important;
+    border-left:1px solid rgba(242,193,78,.22)!important;
+    border-right:1px solid rgba(242,193,78,.22)!important;
+    border-top-left-radius:26px!important;
+    border-top-right-radius:26px!important;
+    overflow-x:clip!important;
+    box-shadow:0 0 54px rgba(0,0,0,.65)!important;
+    min-height:calc(100vh - 12px)!important;
+  }
+  html[data-vt-site-theme="light"] body{
+    border-color:rgba(23,92,57,.24)!important;
+    box-shadow:0 0 44px rgba(10,30,18,.18)!important;
+  }
+  /* Üst bar oval köşelere tam otursun */
+  .site-header{
+    top:12px!important;
+    max-width:478px!important;
+    margin:0 auto!important;
+    border-top-left-radius:25px!important;
+    border-top-right-radius:25px!important;
+    overflow:hidden!important;
+  }
+  /* Topoğrafya arka planı aynı oval köşeden kesilsin */
+  #vtTopoBg{
+    top:12px!important;
+    border-top-left-radius:25px!important;
+    border-top-right-radius:25px!important;
+  }
+  /* Açılır menü ve karartma perdesi de oval köşeye hizalansın */
+  .drawer-backdrop{
+    top:12px!important;
+    border-top-left-radius:25px!important;
+    border-top-right-radius:25px!important;
+  }
+  .drawer{
+    top:12px!important;
+    border-top-right-radius:25px!important;
+  }
+}
+</style>
+<div id="vtLandTopMask" aria-hidden="true"></div>
 </body>
 </html>
